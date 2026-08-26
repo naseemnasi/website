@@ -1,10 +1,13 @@
-/* Modern Resume Styles with Animations */
+/* Modern Resume Styles with Glassmorphism */
 :root {
-    --primary: #4f46e5;
-    --primary-light: #6366f1;
+    --primary: #6366f1;
+    --primary-light: #818cf8;
     --secondary: #10b981;
-    --dark: #1e293b;
-    --darker: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    --dark: #0f172a;
+    --darker: #020617;
     --light: #f8fafc;
     --gray: #94a3b8;
     --dark-gray: #334155;
@@ -22,11 +25,43 @@ body {
     line-height: 1.6;
     color: var(--light);
     -webkit-font-smoothing: antialiased;
-    background: linear-gradient(-45deg, #0f172a, #1e293b, #1e1b4b, #312e81);
-    background-size: 400% 400%;
-    animation: gradient 15s ease infinite;
+    background: #020617;
     min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
 }
+
+/* Dynamic Background Shapes */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: move 20s infinite alternate;
+}
+
+body::before {
+    top: -200px;
+    left: -200px;
+    background: var(--primary);
+}
+
+body::after {
+    bottom: -200px;
+    right: -200px;
+    background: var(--secondary);
+    animation-delay: -10s;
+}
+
+@keyframes move {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 50px); }
+}
+
 
 @keyframes gradient {
     0% {
@@ -207,11 +242,14 @@ body {
 
 .skill-card,
 .interest-card {
-    background-color: var(--dark);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     padding: 1.5rem;
-    border-radius: 0.5rem;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border-left: 3px solid var(--primary);
+    transition: transform 0.3s ease, background 0.3s ease;
     animation: fadeInUp 0.6s ease-out;
     animation-fill-mode: both;
 }
@@ -255,7 +293,7 @@ body {
 .skill-card:hover,
 .interest-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .skill-card h3,
@@ -371,14 +409,19 @@ body {
 }
 
 .timeline-content {
-    background-color: var(--dark);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     padding: 1.5rem;
-    border-radius: 0.5rem;
-    transition: transform 0.2s;
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .timeline-content:hover {
     transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .timeline-content h3 {
@@ -448,13 +491,17 @@ body {
 }
 
 .achievement-card {
-    background-color: var(--dark);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     padding: 1.5rem;
-    border-radius: 0.5rem;
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    transition: transform 0.2s;
+    transition: transform 0.3s ease, background 0.3s ease;
     animation: fadeInUp 0.6s ease-out;
     animation-fill-mode: both;
 }
@@ -473,7 +520,7 @@ body {
 
 .achievement-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .achievement-icon {
@@ -635,12 +682,15 @@ body {
 }
 
 .tool-card {
-    background-color: var(--dark);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     padding: 1.5rem 1rem;
-    border-radius: 0.5rem;
     text-align: center;
-    transition: all 0.3s;
-    border-top: 3px solid var(--primary);
+    transition: all 0.3s ease;
 }
 
 .tool-card i {
@@ -661,7 +711,7 @@ body {
 
 .tool-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 
